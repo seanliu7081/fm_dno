@@ -265,8 +265,8 @@ def prepare_dataset(hdf5_dir: Path, output_dir: Path, tasks: list[str],
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--hdf5-dir", type=Path, default=Path("/workspace/shared_data/mimicgen/hdf5"))
-    parser.add_argument("--output-dir", type=Path, default=Path("/workspace/shared_data/mimicgen"))
+    parser.add_argument("--hdf5-dir", type=Path, default=Path("/workspace/data/datasets/mimicgen/hdf5"))
+    parser.add_argument("--output-dir", type=Path, default=Path("/workspace/data/datasets/mimicgen"))
     parser.add_argument("--tasks", nargs="+", default=list(DEFAULT_TASKS))
     parser.add_argument("--train-demos", type=int, default=100)
     parser.add_argument("--eval-tests", type=int, default=50)

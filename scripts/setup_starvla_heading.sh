@@ -49,7 +49,7 @@ config.mkdir(parents=True, exist_ok=True)
 (config / 'config.yaml').write_text(yaml.safe_dump({
     'benchmark_root': str(root), 'bddl_files': str(root / 'bddl_files'),
     'init_states': str(root / 'init_files'), 'assets': str(root / 'assets'),
-    'datasets': str(workspace / 'shared_data/libero_hdf5'),
+    'datasets': str(workspace / 'data/datasets/libero_hdf5'),
 }))
 PYCONFIG
 
@@ -68,7 +68,7 @@ jobs = [
     ('Qwen/Qwen2.5-VL-3B-Instruct', 'model', '66285546d2b821cf421d4f5eb2576359d3770cd3',
      root / 'models/Qwen2.5-VL-3B-Instruct', ['*.json', '*.safetensors', '*.txt', '*.model', '*.jinja']),
     ('yifengzhu-hf/LIBERO-datasets', 'dataset', 'f13aa24a3da8c43c7225569f28c562979fa0e35a',
-     root / 'shared_data/libero_hdf5',
+     root / 'data/datasets/libero_hdf5',
      ['libero_spatial/*.hdf5', 'libero_object/*.hdf5', 'libero_goal/*.hdf5', 'libero_10/*.hdf5']),
 ]
 for repo, kind, revision, dest, patterns in jobs:
@@ -126,7 +126,7 @@ config.mkdir(parents=True, exist_ok=True)
 content = yaml.safe_dump({
     'benchmark_root': str(root), 'bddl_files': str(root / 'bddl_files'),
     'init_states': str(root / 'init_files'), 'assets': str(root / 'assets'),
-    'datasets': str(workspace / 'shared_data/libero_hdf5'),
+    'datasets': str(workspace / 'data/datasets/libero_hdf5'),
 })
 (config / 'config.yaml').write_text(content)
 legacy = env / 'libero_config'
@@ -148,7 +148,7 @@ workspace, repo = map(pathlib.Path, sys.argv[1:])
 revision = 'dd2bd61b7d9a6fef1abc52d606e983b41886a149'
 archive = pathlib.Path(hf_hub_download(
     'Sylvest/LIBERO-plus', repo_type='dataset', filename='assets.zip', revision=revision,
-    local_dir=workspace / 'shared_data/libero_plus_assets'))
+    local_dir=workspace / 'data/datasets/libero_plus_assets'))
 digest = hashlib.sha256()
 with archive.open('rb') as stream:
     while chunk := stream.read(16 * 1024 * 1024):
